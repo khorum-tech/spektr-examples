@@ -1,0 +1,61 @@
+[versions]
+kotlin = "2.3.0"
+spring-boot = "4.2.0"
+spring-dependency-management = "1.1.7"
+# Spektr artifacts the examples use, as published on Maven Central and the Gradle Plugin Portal.
+spektr-dsl = "1.1.1"
+spektr-test = "1.2.0"
+spektr-plugin = "1.1.1"
+# The Spektr server image the example tests run against: docker.io/khorum/spektr:<this version>.
+spektr-image = "2.0.0"
+# Jackson 3.x (tools.jackson); the Spring examples get it through the Spring Boot BOM override.
+jackson = "3.1.9"
+kotlin-logging = "4.0.0-beta-2"
+mockito-kotlin = "6.4.0"
+testcontainers = "2.0.5"
+jakarta-xml-bind = "4.0.6"
+jaxb-runtime = "4.0.9"
+wsdl4j = "1.6.3"
+
+[libraries]
+# Spektr
+spektr-dsl = { module = "org.khorum.oss.spektr:spektr-dsl", version.ref = "spektr-dsl" }
+spektr-test = { module = "org.khorum.oss.spektr:spektr-test", version.ref = "spektr-test" }
+
+# Versions managed by the Spring Boot BOM (Spring examples only)
+spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+spring-boot-starter-webflux = { module = "org.springframework.boot:spring-boot-starter-webflux" }
+spring-boot-starter-web-services = { module = "org.springframework.boot:spring-boot-starter-web-services" }
+spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
+spring-boot-starter-actuator-test = { module = "org.springframework.boot:spring-boot-starter-actuator-test" }
+spring-boot-starter-webflux-test = { module = "org.springframework.boot:spring-boot-starter-webflux-test" }
+spring-boot-testcontainers = { module = "org.springframework.boot:spring-boot-testcontainers" }
+spring-ws-core = { module = "org.springframework.ws:spring-ws-core" }
+reactor-kotlin-extensions = { module = "io.projectreactor.kotlin:reactor-kotlin-extensions" }
+reactor-test = { module = "io.projectreactor:reactor-test" }
+kotlinx-coroutines-reactor = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-reactor" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test" }
+kotlin-test-junit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
+# Kotlin versions come from the Kotlin Gradle plugin; Jackson versions from jackson-bom.
+kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect" }
+jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations" }
+jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin" }
+
+# Pinned versions
+jackson-bom = { module = "tools.jackson:jackson-bom", version.ref = "jackson" }
+kotlin-logging = { module = "io.github.microutils:kotlin-logging", version.ref = "kotlin-logging" }
+mockito-kotlin = { module = "org.mockito.kotlin:mockito-kotlin", version.ref = "mockito-kotlin" }
+testcontainers = { module = "org.testcontainers:testcontainers", version.ref = "testcontainers" }
+testcontainers-junit-jupiter = { module = "org.testcontainers:testcontainers-junit-jupiter", version.ref = "testcontainers" }
+jakarta-xml-bind-api = { module = "jakarta.xml.bind:jakarta.xml.bind-api", version.ref = "jakarta-xml-bind" }
+jaxb-runtime = { module = "org.glassfish.jaxb:jaxb-runtime", version.ref = "jaxb-runtime" }
+wsdl4j = { module = "wsdl4j:wsdl4j", version.ref = "wsdl4j" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-spring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
+spektr = { id = "org.khorum.oss.plugins.open.spektr", version.ref = "spektr-plugin" }

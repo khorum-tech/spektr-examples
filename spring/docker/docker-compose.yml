@@ -1,0 +1,17 @@
+name: spektr-example-test
+
+services:
+  spektr:
+    # The published image. Tag a local build as spektr:local and put it here to try unreleased changes.
+    image: docker.io/khorum/spektr:2.0.0
+    container_name: spektr-app
+    ports:
+      - "8083:8080"
+    environment:
+      - JAVA_OPTS=-Xmx512m -Xms256m
+      - ENDPOINT_JARS_DIR=/app/endpoint-jars
+      - SPEKTR_REST_ENABLED=true
+      - SPEKTR_SOAP_ENABLED=true
+    volumes:
+      # Mount local endpoint JARs for testing. Spektr only reads them, so the mount is read-only.
+      - ./endpoint-jars:/app/endpoint-jars:ro
