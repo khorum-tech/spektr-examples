@@ -9,10 +9,14 @@ import jakarta.xml.bind.annotation.XmlRootElement
 import jakarta.xml.bind.annotation.XmlSeeAlso
 import jakarta.xml.bind.annotation.XmlType
 
+// "country" is a real field on every address, so it doubles as the type id
+// (EXISTING_PROPERTY). Unknown countries fall back to GenericAddress.
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
-    include = JsonTypeInfo.As.PROPERTY,
-    property = "country"
+    include = JsonTypeInfo.As.EXISTING_PROPERTY,
+    property = "country",
+    visible = true,
+    defaultImpl = GenericAddress::class
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = UsAddress::class, name = "US"),
