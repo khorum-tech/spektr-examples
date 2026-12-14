@@ -1,0 +1,28 @@
+# Dependency updates arrive as one pull request a week, covering every ecosystem below.
+# Gradle versions come from gradle/libs.versions.toml. Because every update shares the one
+# pull request, all Jackson and Spring artifacts always move together.
+version: 2
+
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    patterns: ['*']
+    multi-ecosystem-group: dependencies
+    labels:
+      - "dependencies"
+      - "gradle"
+
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: ['*']
+    multi-ecosystem-group: dependencies
+    labels:
+      - "dependencies"
+      - "github-actions"
