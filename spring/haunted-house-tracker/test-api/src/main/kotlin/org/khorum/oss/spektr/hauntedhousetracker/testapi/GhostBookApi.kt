@@ -16,7 +16,7 @@ class GhostBookApi : EndpointModule, Loggable {
 
             SoapResponse(
                 body = """
-                    |<ns:createGhostResponse xmlns:ns="http://org.khorum-oss.com/ghost-book">
+                    |<ns:createGhostResponse xmlns:ns="https://org.khorum-oss.com/ghost-book">
                     |  <ghost>
                     |    <type>$type</type>
                     |    ${origin?.let { "<origin>$it</origin>" } ?: ""}
@@ -34,7 +34,7 @@ class GhostBookApi : EndpointModule, Loggable {
 
             val responseBody = if (type.uppercase() == "OBAKE") {
                 """
-                    |<ns:getGhostResponse xmlns:ns="http://org.khorum-oss.com/ghost-book">
+                    |<ns:getGhostResponse xmlns:ns="https://org.khorum-oss.com/ghost-book">
                     |  <ghost>
                     |    <type>$type</type>
                     |    <origin>Nippon</origin>
@@ -43,7 +43,7 @@ class GhostBookApi : EndpointModule, Loggable {
                 """.trimMargin()
             } else {
                 """
-                    |<ns:getGhostResponse xmlns:ns="http://org.khorum-oss.com/ghost-book">
+                    |<ns:getGhostResponse xmlns:ns="https://org.khorum-oss.com/ghost-book">
                     |</ns:getGhostResponse>
                 """.trimMargin()
             }
@@ -57,7 +57,7 @@ class GhostBookApi : EndpointModule, Loggable {
 
             SoapResponse(
                 body = """
-                    |<ns:listGhostsResponse xmlns:ns="http://org.khorum-oss.com/ghost-book">
+                    |<ns:listGhostsResponse xmlns:ns="https://org.khorum-oss.com/ghost-book">
                     |  <ghost><type>Poltergeist</type></ghost>
                     |  <ghost><type>Yurei</type></ghost>
                     |</ns:listGhostsResponse>
