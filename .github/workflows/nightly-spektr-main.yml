@@ -1,0 +1,45 @@
+name: Nightly against Spektr main
+run-name: Examples against Spektr main
+
+# Builds the Spektr image from khorum-tech/spektr main and runs every example against it,
+# so a change in Spektr that breaks a consumer shows up the next morning instead of at release.
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: nightly-spektr-main
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check out Spektr main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: khorum-tech/spektr
+          ref: main
+          path: spektr
+          persist-credentials: false
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: gradle
+
+      # Same Jib image the Spektr release pushes, amd64 only, into the local Docker daemon.
+      - name: Build Spektr image from main
+        working-directory: spektr
+        run: ./gradlew :app:jibDockerBuild -Djib.to.image=spektr:local -Djib.from.platforms=linux/amd64 --no-daemon
+
+      - name: Run example tests against it
+        run: ./gradlew :spring:ghost-book:test :spring:haunted-house-tracker:test -PspektrImage=local --no-daemon

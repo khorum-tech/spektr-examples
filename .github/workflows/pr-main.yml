@@ -1,0 +1,39 @@
+name: PR Tests
+run-name: PR Tests by ${{ github.actor }}
+
+on:
+  pull_request:
+    branches:
+      - 'main'
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-check:
+    uses: khorum-tech/public-cicd/.github/workflows/gradle-build.yml@de015de9ef14862410583e2d7b61949f0f74e0ba # public-cicd main (PR 10 merge)
+    with:
+      java-version: '21'
+      build-tasks: 'classes testClasses'
+
+  # Runs every example's tests against the published Spektr image named in gradle/libs.versions.toml.
+  test-examples:
+    needs: build-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Run example tests
+        run: ./gradlew :spring:ghost-book:test :spring:haunted-house-tracker:test --no-daemon
