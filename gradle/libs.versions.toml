@@ -1,6 +1,6 @@
 [versions]
-kotlin = "2.3.0"
-spring-boot = "4.2.0"
+kotlin = "2.5.0"
+spring-boot = "4.2.1"
 spring-dependency-management = "1.1.7"
 # Spektr artifacts the examples use, as published on Maven Central and the Gradle Plugin Portal.
 spektr-dsl = "1.1.1"
@@ -9,12 +9,12 @@ spektr-plugin = "1.1.1"
 # The Spektr server image the example tests run against: docker.io/khorum/spektr:<this version>.
 spektr-image = "2.0.0"
 # Jackson 3.x (tools.jackson); the Spring examples get it through the Spring Boot BOM override.
-jackson = "3.1.9"
+jackson = "3.3.1"
 kotlin-logging = "4.0.0-beta-2"
 mockito-kotlin = "6.4.0"
 testcontainers = "2.0.5"
 jakarta-xml-bind = "4.0.6"
-jaxb-runtime = "4.0.9"
+jaxb-runtime = "4.0.10"
 wsdl4j = "1.6.3"
 
 [libraries]
